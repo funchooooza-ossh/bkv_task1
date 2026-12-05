@@ -1,0 +1,105 @@
+# data file for the Fltk User Interface Designer (fluid)
+version 1.0401
+header_name {.h}
+code_name {.cxx}
+Function {select_rome_cb(Fl_Widget *w, void *)} {open return_type void
+} {
+  code {static const char *const arabic[12] = {
+  "1", "2", "3", "4", "5", "6",
+  "7", "8", "9", "10", "11", "12"
+};
+static const char *const roman[12] = {
+  "I", "II", "III", "IV", "V", "VI",
+  "VII", "VIII", "IX", "X", "XI", "XII"
+};
+Fl_Light_Button *select = (Fl_Light_Button *)w;
+Fl_Button *hours[12] = {
+  Hour1, Hour2, Hour3, Hour4, Hour5, Hour6,
+  Hour7, Hour8, Hour9, Hour10, Hour11, Hour12
+};
+const char *const *labels = select->value() ? roman : arabic;
+for (int i = 0; i < 12; ++i) {
+  hours[i]->label(labels[i]);
+  hours[i]->redraw();
+}} {selected
+  }
+}
+Function {} {open
+} {
+  Fl_Window {} {open
+    label {12-Hour Clock Face}
+    xywh {300 200 600 600} type Double visible
+    code0 {o->size_range(600, 600, 600, 600);}
+    color 255
+  } {
+    Fl_Box {} {
+      xywh {75 75 450 450} box BORDER_FRAME color 54
+    }
+    Fl_Button Hour1 {
+      label 1
+      xywh {420 45 60 60} box NO_BOX labelfont 1 labelsize 26
+      code0 {o->clear_visible_focus();}
+    }
+    Fl_Button Hour2 {
+      label 2
+      xywh {495 120 60 60} box NO_BOX labelfont 1 labelsize 26
+      code0 {o->clear_visible_focus();}
+    }
+    Fl_Button Hour3 {
+      label 3
+      xywh {495 270 60 60} box NO_BOX labelfont 1 labelsize 26
+      code0 {o->clear_visible_focus();}
+    }
+    Fl_Button Hour4 {
+      label 4
+      xywh {495 420 60 60} box NO_BOX labelfont 1 labelsize 26
+      code0 {o->clear_visible_focus();}
+    }
+    Fl_Button Hour5 {
+      label 5
+      xywh {420 495 60 60} box NO_BOX labelfont 1 labelsize 26
+      code0 {o->clear_visible_focus();}
+    }
+    Fl_Button Hour6 {
+      label 6
+      xywh {270 495 60 60} box NO_BOX labelfont 1 labelsize 26
+      code0 {o->clear_visible_focus();}
+    }
+    Fl_Button Hour7 {
+      label 7
+      xywh {120 495 60 60} box NO_BOX labelfont 1 labelsize 26
+      code0 {o->clear_visible_focus();}
+    }
+    Fl_Button Hour8 {
+      label 8
+      xywh {45 420 60 60} box NO_BOX labelfont 1 labelsize 26
+      code0 {o->clear_visible_focus();}
+    }
+    Fl_Button Hour9 {
+      label 9
+      xywh {45 270 60 60} box NO_BOX labelfont 1 labelsize 26
+      code0 {o->clear_visible_focus();}
+    }
+    Fl_Button Hour10 {
+      label 10
+      xywh {45 120 60 60} box NO_BOX labelfont 1 labelsize 26
+      code0 {o->clear_visible_focus();}
+    }
+    Fl_Button Hour11 {
+      label 11
+      xywh {120 45 60 60} box NO_BOX labelfont 1 labelsize 26
+      code0 {o->clear_visible_focus();}
+    }
+    Fl_Button Hour12 {
+      label 12
+      xywh {270 45 60 60} box NO_BOX labelfont 1 labelsize 26
+      code0 {o->clear_visible_focus();}
+    }
+    Fl_Light_Button SelectRome {
+      label {Roman}
+      tooltip {Switch between Arabic and Roman numerals}
+      xywh {210 284 180 32}
+      code0 {o->callback((Fl_Callback*) select_rome_cb);}
+    }
+  }
+}
